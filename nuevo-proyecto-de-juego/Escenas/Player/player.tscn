@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://knrmhgrk7to"]
+
+[ext_resource type="Script" uid="uid://5ett0pwsrhtb" path="res://Scripts/Player/Player.gd" id="1_u4u6t"]
+[ext_resource type="Texture2D" uid="uid://dlnnpwcf8dfb5" path="res://Assets/placeHolder/player/player.png" id="2_rs2dv"]
+[ext_resource type="Script" uid="uid://c5lovy2ctxjt4" path="res://Scripts/Componentes/Componente de Movimiento/componente_movimiento.gd" id="3_kxdp4"]
+[ext_resource type="Script" uid="uid://bohdxl2wsa4id" path="res://Scripts/Componentes/InputComponent/input_component.gd" id="4_kxdp4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bok1"]
+size = Vector2(64, 156)
+
+[node name="Player" type="CharacterBody2D" unique_id=1058828422 groups=["player"]]
+script = ExtResource("1_u4u6t")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1165046484]
+position = Vector2(-4, 0)
+scale = Vector2(0.215, 0.215)
+texture = ExtResource("2_rs2dv")
+
+[node name="colision cuerpo" type="CollisionShape2D" parent="." unique_id=896742226]
+position = Vector2(11, 2)
+shape = SubResource("RectangleShape2D_2bok1")
+
+[node name="ComponenteMovimiento" type="Node" parent="." unique_id=1882293079 node_paths=PackedStringArray("body")]
+script = ExtResource("3_kxdp4")
+body = NodePath("..")
+
+[node name="InputComponent" type="Node" parent="." unique_id=653565929]
+script = ExtResource("4_kxdp4")
